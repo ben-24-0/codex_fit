@@ -82,6 +82,10 @@ small { font-size: .8rem; }
 .popover a:hover, .popover button:hover { text-decoration: underline; }
 .demo-caption { color: #6d6a61; font-size: .78rem; }
 .account-popover { display: grid; }
+.account-page-card { max-width: 650px; padding: 24px; }
+.account-page-card h2 { margin: 12px 0 6px; overflow-wrap: anywhere; }
+.account-page-card > p { color: #5e5b53; }
+.account-page-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .page-content { width: min(100%, 1500px); margin: 0 auto; padding: 34px clamp(18px, 3vw, 44px) 70px; }
 .mobile-nav { display: none; }
 

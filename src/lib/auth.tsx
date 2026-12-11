@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     async signUp(email, password) {
       if (!supabase) throw new Error('Supabase is not configured. Add the Vite Supabase settings first.')
-      const { data, error } = await supabase.auth.signUp({ email, password })
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + '/account' } })
       if (error) throw error
       return !data.session
     },

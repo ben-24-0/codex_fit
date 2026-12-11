@@ -32,7 +32,7 @@ export function AuthPanel() {
   }
 
   return <>
-    <PageIntro eyebrow="Private run tracking" title="Sign in to run">Sign in to keep your mile run private and save its result.</PageIntro>
+    <PageIntro eyebrow="Your Sidequest account" title="Sign in or create an account">Sign in or register to save your private mile run and pick up where you left off.</PageIntro>
     <section className="card auth-panel">
       {!configured ? <>
         <Badge tone="yellow">Setup needed</Badge>
