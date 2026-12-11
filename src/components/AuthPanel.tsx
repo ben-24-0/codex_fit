@@ -1,0 +1,61 @@
+import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { Badge, Button, PageIntro } from '../components.tsx'
+import { useAuth } from '../lib/auth'
+
+export function AuthPanel() {
+  const { configured, signIn, signUp } = useAuth()
+  const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setMessage('')
+    setError('')
+    try {
+      if (mode === 'sign-in') {
+        await signIn(email.trim(), password)
+      } else {
+        const emailConfirmationRequired = await signUp(email.trim(), password)
+        setMessage(emailConfirmationRequired ? 'Account created. Check your email to confirm it, then sign in.' : 'Account created and signed in.')
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Authentication failed. Check your details and retry.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return <>
+    <PageIntro eyebrow="Private run tracking" title="Sign in to run">Your account keeps run results private and lets you see your saved history.</PageIntro>
+    <section className="card auth-panel">
+      {!configured ? <>
+        <Badge tone="yellow">Setup needed</Badge>
+        <h2>Connect Supabase Auth</h2>
+        <p>This feature needs a Supabase project before accounts or run records can be saved.</p>
+        <ol><li>Apply the SQL migration in <code>supabase/migrations</code>.</li><li>Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>.</li><li>Allow this app's HTTPS origin in Supabase Auth URL settings.</li></ol>
+        <p className="muted">See <Link to="/about">About Sidequest</Link> for the project context. No demo account is created.</p>
+      </> : <>
+        <div className="auth-mode-tabs" role="group" aria-label="Account action">
+          <button type="button" className={mode === 'sign-in' ? 'filter-active' : ''} aria-pressed={mode === 'sign-in'} onClick={() => { setMode('sign-in'); setError(''); setMessage('') }}>Sign in</button>
+          <button type="button" className={mode === 'sign-up' ? 'filter-active' : ''} aria-pressed={mode === 'sign-up'} onClick={() => { setMode('sign-up'); setError(''); setMessage('') }}>Create account</button>
+        </div>
+        <h2>{mode === 'sign-in' ? 'Welcome back' : 'Create your account'}</h2>
+        <p>We ask for location and motion access only when you start a run.</p>
+        <form className="auth-form" onSubmit={submit}>
+          <label>Email<input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+          <label>Password<input type="password" autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'} minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          {message && <p className="auth-success" role="status">{message}</p>}
+          <Button variant="blue" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'sign-in' ? 'Sign in' : 'Create account'}</Button>
+        </form>
+        <p className="muted">Run history is visible only to the signed-in account.</p>
+      </>}
+    </section>
+  </>
+}
