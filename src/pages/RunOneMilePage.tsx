@@ -447,7 +447,7 @@ export function RunOneMilePage() {
           setFlowState('rejected')
           return
         }
-        throw new Error('No unfinished session was found. Reload run history before retrying.')
+        throw new Error('No unfinished session was found. Return to Today and reopen the run before retrying.')
       }
       current = latestSession
       let paused = current
@@ -543,7 +543,7 @@ export function RunOneMilePage() {
       <div className="run-readiness live-readiness"><span className={isActive && gpsQuality === 'good' ? 'ready' : gpsQuality === 'weak' || gpsQuality === 'interrupted' ? 'attention' : ''}><MapPin size={16} />GPS: {isActive ? gpsQuality : 'paused'}</span><span className={isActive && sensorAvailability.accelerometer ? 'ready' : isActive ? 'attention' : ''}><Activity size={16} />Accelerometer: {isActive ? sensorAvailability.accelerometer ? 'active' : 'unavailable' : 'paused'}</span><span className={isActive && sensorAvailability.gyroscope ? 'ready' : isActive ? 'attention' : ''}><Activity size={16} />Gyroscope: {isActive ? sensorAvailability.gyroscope ? 'active' : 'unavailable' : 'paused'}</span><span className={wakeStatus.startsWith('Active') ? 'ready' : 'attention'}><ShieldCheck size={16} />Screen: {wakeStatus}</span></div>
       {notice && <p className="run-notice" role="status">{notice}</p>}
       {error && <p className={flow === 'submit_error' || flow === 'pause_error' ? 'auth-error' : 'run-notice'} role="status">{error}</p>}
-      {flow === 'submit_error' && <p className="run-notice">No completion has been recorded. Reconnect and retry; no run history is shown until the server accepts the evidence.</p>}
+      {flow === 'submit_error' && <p className="run-notice">No completion has been recorded. Reconnect and retry; the result is saved only after the server accepts the evidence.</p>}
       {flow === 'ready_to_finish' && <div className="run-finish-check"><Check size={17} /><span>{hasSustainedMovement(motionSummary) ? 'Distance and movement checks are ready for server validation.' : 'One mile reached. Keep moving until sustained accelerometer and gyroscope checks are ready.'}</span></div>}
       <div className="run-control-row">
         {(flow === 'running' || flow === 'ready_to_finish') && <Button onClick={pauseCurrentRun}><Pause size={16} />Pause</Button>}
@@ -561,7 +561,7 @@ export function RunOneMilePage() {
       <h2>{flow === 'completed' ? 'One mile saved' : flow === 'discarded' ? 'Run discarded' : 'Run did not pass validation'}</h2>
       <p>{session?.result_message ?? (flow === 'discarded' ? 'No run result was saved.' : 'The server did not accept this run.')}</p>
       {flow === 'completed' && <div className="run-result-distance"><strong>{((session?.distance_meters ?? 0) / TARGET_DISTANCE_METERS).toFixed(2)} mi</strong><span>{elapsedLabel(session?.active_duration_seconds ?? elapsedSeconds)} active · {session?.step_count ?? 0} step estimate</span></div>}
-      <div className="run-control-row"><Link className="button button-blue" to="/runs">View private run history</Link><Link className="button button-plain" to="/today">Back to Today</Link></div>
+      <div className="run-control-row"><Link className="button button-blue" to="/today">Back to Today</Link></div>
     </section>}
 
     <details className="card run-technical-note"><summary>How this run is checked</summary><p>GPS positions are filtered for accuracy, stale readings, stationary jitter, long gaps, and implausible jumps. The server recalculates the accepted distance from the submitted fixes. Accelerometer peaks estimate cadence; gyroscope rotation only corroborates movement and never contributes distance. Raw GPS samples are discarded after validation.</p><p>Detector thresholds are provisional until checked against physical phone runs. The feature requires HTTPS, working GPS, usable accelerometer and gyroscope data, and an internet connection to save.</p></details>

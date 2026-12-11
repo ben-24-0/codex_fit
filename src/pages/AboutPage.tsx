@@ -80,7 +80,7 @@ export function AboutPage() {
     <section className="about-demo card">
       <div className="about-demo-heading"><span className="about-demo-icon"><CheckCircle2 size={19} /></span><div><p className="eyebrow"><span />What this prototype does</p><h2>Interactive demo, clear boundaries</h2></div></div>
       <div className="about-demo-grid">
-        <p>Run 1 mile uses Supabase Auth, private run sessions, server-side GPS distance recalculation, and a private run history. Configure the Supabase URL and public anon key before using it; without those settings, the app explains the setup and does not create a demo result.</p>
+        <p>Run 1 mile uses Supabase Auth and private run sessions with server-side GPS distance recalculation. Configure the Supabase URL and public anon key before using it; without those settings, the app explains the setup and does not create a demo result.</p>
         <p>GPS points are held in memory and sent only for validation, then discarded. Accelerometer and gyroscope summaries are client-reported, so this browser check is not cryptographic proof that a person ran. The other Phase 1 pages and Explore sample boards remain demo content.</p>
       </div>
     </section>

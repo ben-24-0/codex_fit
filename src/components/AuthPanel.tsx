@@ -32,7 +32,7 @@ export function AuthPanel() {
   }
 
   return <>
-    <PageIntro eyebrow="Private run tracking" title="Sign in to run">Your account keeps run results private and lets you see your saved history.</PageIntro>
+    <PageIntro eyebrow="Private run tracking" title="Sign in to run">Sign in to keep your mile run private and save its result.</PageIntro>
     <section className="card auth-panel">
       {!configured ? <>
         <Badge tone="yellow">Setup needed</Badge>
@@ -54,7 +54,7 @@ export function AuthPanel() {
           {message && <p className="auth-success" role="status">{message}</p>}
           <Button variant="blue" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'sign-in' ? 'Sign in' : 'Create account'}</Button>
         </form>
-        <p className="muted">Run history is visible only to the signed-in account.</p>
+        <p className="muted">Your saved run result stays private to your account.</p>
       </>}
     </section>
   </>

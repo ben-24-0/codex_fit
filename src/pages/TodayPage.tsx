@@ -141,7 +141,7 @@ export function TodayPage() {
       {error && <p className="auth-error" role="alert">{error}</p>}
       {loading && <p className="muted" role="status">Loading your saved run…</p>}
       {!user && !authLoading && <p className="muted">Sign in before starting so the server can create and save your private run session.</p>}
-      <div className="real-task-actions"><Link className="button button-blue" to="/run-one-mile">{unfinished ? 'Open unfinished run' : 'Start Run 1 mile'}<ArrowRight size={15} /></Link>{user && <Link className="button button-plain" to="/runs">Private run history</Link>}</div>
+      <div className="real-task-actions"><Link className="button button-blue" to="/run-one-mile">{unfinished ? 'Open unfinished run' : 'Start Run 1 mile'}<ArrowRight size={15} /></Link></div>
       {latest && <p className="real-task-latest">Most recent verified mile: {((latest.distance_meters ?? 0) / 1609.344).toFixed(2)} mi · {new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(latest.ended_at ?? latest.created_at))}</p>}
     </section>
 

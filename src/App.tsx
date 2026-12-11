@@ -11,14 +11,13 @@ import { ProfilePage } from './pages/ProfilePage'
 import { AboutPage } from './pages/AboutPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { RunOneMilePage } from './pages/RunOneMilePage'
-import { RunHistoryPage } from './pages/RunHistoryPage'
 import { AuthProvider } from './lib/auth'
 
 export default function App() {
   return <BrowserRouter><AuthProvider><DemoProvider><Routes>
     <Route path="/onboarding" element={<OnboardingPage />} />
     <Route path="/run-one-mile" element={<RunOneMilePage />} />
-    <Route path="/runs" element={<RunHistoryPage />} />
+    <Route path="/runs" element={<Navigate to="/today" replace />} />
     <Route element={<AppShell />}>
       <Route path="/" element={<Navigate to="/today" replace />} />
       <Route path="/today" element={<TodayPage />} />

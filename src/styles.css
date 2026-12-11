@@ -392,16 +392,8 @@ select { padding-right: 26px; }
 .auth-success { color: #255330; border: 1px solid #a6c9a0; background: #eff8eb; }
 .run-notice { color: #3e4b5d; border: 1px solid #b8c8df; background: #f0f5fc; }
 .loading-card { padding: 20px; margin-bottom: 15px; }
-.run-history-actions { margin-bottom: 14px; }
-.run-history-list { display: grid; gap: 13px; }
-.run-history-card { padding: 17px; }
-.run-history-heading, .real-task-heading, .run-start-heading, .live-run-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.run-history-heading h2, .real-task-heading h2 { margin: 4px 0; }
-.run-history-date, .run-history-note { color: #625f56; font-size: .8rem; }
-.run-history-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
-.run-history-metrics > div { display: grid; gap: 3px; padding: 10px; border: 1px solid var(--line); border-radius: 5px; }
-.run-history-metrics strong { font-size: 1.02rem; }
-.run-history-metrics span { color: #625f56; font-size: .7rem; }
+.real-task-heading, .run-start-heading, .live-run-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.real-task-heading h2 { margin: 4px 0; }
 .real-task-card { padding: clamp(18px, 3vw, 26px); max-width: 850px; }
 .real-task-card > p { color: #5e5b53; }
 .real-task-facts, .run-start-sensors { display: flex; flex-wrap: wrap; gap: 9px; margin: 17px 0; }
@@ -458,15 +450,13 @@ select { padding-right: 26px; }
 
 @media (max-width: 700px) {
   .today-task-groups { grid-template-columns: minmax(0, 1fr); }
-  .run-history-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .live-run-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .live-run-distance { grid-column: span 2; }
   .run-track-map { height: 260px; }
   .run-map-origin { max-width: 105px; text-align: center; }
 }
 @media (max-width: 470px) {
-  .real-task-heading, .run-history-heading { align-items: flex-start; }
-  .run-history-heading { flex-direction: column; }
+  .real-task-heading { align-items: flex-start; }
   .live-run-heading { align-items: flex-start; }
   .run-readiness > span { flex: 1 1 100%; }
   .run-control-row > .button, .run-control-row > a { flex: 1 1 100%; justify-content: center; }
