@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, ArrowRight, Brain, CheckCircle2, Clock3, MapPin, ShieldCheck } from 'lucide-react'
-import { Badge, Button, Dialog, PageIntro, TaskCard, VerificationBadge } from '../components'
+import { Badge, Button, Dialog, PageIntro, PetHero, TaskCard, VerificationBadge } from '../components'
 import { tasks } from '../data'
 import { useAuth } from '../lib/auth'
 import { useDemo } from '../state'
@@ -114,6 +114,8 @@ export function TodayPage() {
 
   return <>
     <PageIntro eyebrow="Today’s plan" title="Today">Choose a small activity, track the time, and record what you completed.</PageIntro>
+
+    <PetHero onAsk={() => openTask(dailyTasks[0])} />
 
     <section className="today-task-section card">
       <div className="today-task-heading">
