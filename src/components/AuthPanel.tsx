@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Badge, Button, PageIntro } from '../components.tsx'
 import { useAuth } from '../lib/auth'
 
-export function AuthPanel() {
+export function AuthPanel({ showIntro = true }: { showIntro?: boolean }) {
   const { configured, signIn, signUp } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const returnPath = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname ?? '/today'
   const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -20,9 +23,11 @@ export function AuthPanel() {
     try {
       if (mode === 'sign-in') {
         await signIn(email.trim(), password)
+        navigate(returnPath, { replace: true })
       } else {
         const emailConfirmationRequired = await signUp(email.trim(), password)
-        setMessage(emailConfirmationRequired ? 'Account created. Check your email to confirm it, then sign in.' : 'Account created and signed in.')
+        if (emailConfirmationRequired) setMessage('Account created. Check your email to confirm it, then sign in.')
+        else navigate(returnPath, { replace: true })
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Authentication failed. Check your details and retry.')
@@ -32,14 +37,14 @@ export function AuthPanel() {
   }
 
   return <>
-    <PageIntro eyebrow="Your Sidequest account" title="Sign in or create an account">Sign in or register to save your private mile run and pick up where you left off.</PageIntro>
+    {showIntro && <PageIntro eyebrow="Your Sidequest account" title="Sign in or create an account">Sign in or register to save your private mile run and pick up where you left off.</PageIntro>}
     <section className="card auth-panel">
       {!configured ? <>
         <Badge tone="yellow">Setup needed</Badge>
         <h2>Connect Supabase Auth</h2>
         <p>This feature needs a Supabase project before accounts or run records can be saved.</p>
         <ol><li>Apply the SQL migration in <code>supabase/migrations</code>.</li><li>Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>.</li><li>Allow this app's HTTPS origin in Supabase Auth URL settings.</li></ol>
-        <p className="muted">See <Link to="/about">About Sidequest</Link> for the project context. No demo account is created.</p>
+        <p className="muted">Configure your Supabase project and redeploy to enable accounts. No demo account is created.</p>
       </> : <>
         <div className="auth-mode-tabs" role="group" aria-label="Account action">
           <button type="button" className={mode === 'sign-in' ? 'filter-active' : ''} aria-pressed={mode === 'sign-in'} onClick={() => { setMode('sign-in'); setError(''); setMessage('') }}>Sign in</button>
