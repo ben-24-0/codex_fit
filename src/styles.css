@@ -234,6 +234,7 @@ select { padding-right: 26px; }
 .self-report-confirm { display: grid; gap: 12px; margin-top: 14px; }
 .self-report-confirm label { display: flex; align-items: flex-start; gap: 8px; color: #36342f; font-size: .86rem; font-weight: 700; }
 .self-report-confirm input { width: 18px; height: 18px; margin: 0; accent-color: #78b42b; }
+.cancel-task-button { color: #842e27; border-color: #c8877f; background: #fff7f5; }
 .side-panel { padding: 18px; box-shadow: 3px 3px 0 var(--ink); }
 .weekly-panel > .muted { margin: 9px 0 18px; }
 .side-panel-heading { align-items: flex-start; }

@@ -13,6 +13,7 @@ interface DemoState {
   tickTask: (taskId: string) => void
   recordTaskAttempt: (taskId: string) => void
   completeTask: (taskId: string, minimumSeconds: number, reward: number) => boolean
+  cancelTask: (taskId: string) => void
   petCompanion: () => void
   setMood: (mood: PetMood) => void
   setActivePet: (petId: string) => void
@@ -112,6 +113,15 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     return true
   }, [])
 
+  const cancelTask = useCallback((taskId: string) => {
+    const key = todayKey()
+    const next = taskProgressRef.current.filter((record) => !(record.taskId === taskId && record.dateKey === key && record.status === 'in_progress'))
+    if (next.length === taskProgressRef.current.length) return
+    taskProgressRef.current = next
+    setTaskProgress(next)
+    setMood('Sleepy')
+  }, [])
+
   const petCompanion = useCallback(() => {
     setPetCount((count) => count + 1)
     setMood('Cheerful')
@@ -126,8 +136,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({
     preferences, taskProgress, completedTaskIds: taskProgress.filter((record) => record.dateKey === todayKey() && record.status === 'completed').map((record) => record.taskId), mood, petCount,
-    setPreferences, startTask, tickTask, recordTaskAttempt, completeTask, petCompanion, setMood, setActivePet,
-  }), [preferences, taskProgress, mood, petCount, startTask, tickTask, recordTaskAttempt, completeTask, petCompanion, setActivePet])
+    setPreferences, startTask, tickTask, recordTaskAttempt, completeTask, cancelTask, petCompanion, setMood, setActivePet,
+  }), [preferences, taskProgress, mood, petCount, startTask, tickTask, recordTaskAttempt, completeTask, cancelTask, petCompanion, setActivePet])
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }

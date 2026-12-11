@@ -21,7 +21,7 @@ function clockLabel(seconds: number) {
 
 export function TodayPage() {
   const { user, loading: authLoading, configured } = useAuth()
-  const { taskProgress, startTask, tickTask, recordTaskAttempt, completeTask } = useDemo()
+  const { taskProgress, startTask, tickTask, recordTaskAttempt, completeTask, cancelTask } = useDemo()
   const [latest, setLatest] = useState<RunSession | null>(null)
   const [unfinished, setUnfinished] = useState<RunSession | null>(null)
   const [loading, setLoading] = useState(false)
@@ -60,18 +60,26 @@ export function TodayPage() {
   }, [user, configured])
 
   useEffect(() => {
-    if (!selectedTask || completedToday || !selectedProgress) return
+    if (!selectedTask || selectedProgress?.status !== 'in_progress') return
     const timer = window.setInterval(() => tickTask(selectedTask.id), 1000)
     return () => window.clearInterval(timer)
-  }, [selectedTask, selectedProgress?.status, completedToday, tickTask])
+  }, [selectedTask, selectedProgress?.status, tickTask])
 
   function openTask(task: Task) {
-    const existing = progressFor(task.id)
-    if (existing?.status !== 'completed') startTask(task.id)
     setSelectedTask(task)
     setSelectedAnswer(null)
     setConfirmed(false)
     setFeedback('')
+  }
+
+  function beginTask() {
+    if (selectedTask) startTask(selectedTask.id)
+  }
+
+  function cancelCurrentTask() {
+    if (!selectedTask) return
+    cancelTask(selectedTask.id)
+    closeTask()
   }
 
   function closeTask() {
@@ -112,7 +120,7 @@ export function TodayPage() {
         <div><p className="eyebrow"><span />Daily activities</p><h2>Your tasks</h2><p>{completedCount} of {dailyTasks.length} tasks completed · {earnedXp} XP earned today</p></div>
         <Badge tone={completedCount ? 'green' : 'neutral'}><CheckCircle2 size={13} />{completedCount} completed</Badge>
       </div>
-      <p className="today-task-disclosure">Task timers and results save on this device. Self-reports are your own confirmation; quiz answers are checked in this browser demo.</p>
+      <p className="today-task-disclosure">Timers and results save on this device. Self-reports are your own confirmation; the timer tracks elapsed time, not steps. Quiz answers are checked in this browser demo.</p>
       <div className="today-task-groups">
         <section className="today-task-group">
           <div className="today-task-group-heading"><Activity size={17} /><div><h3>Self-reported</h3><p>Confirm after the active timer finishes.</p></div></div>
@@ -141,7 +149,7 @@ export function TodayPage() {
       <p className="task-dialog-meta">{selectedTask.category} · {selectedTask.level} · about {selectedTask.duration} min</p>
       <p className="task-dialog-copy">{selectedTask.instructions}</p>
       <VerificationBadge level={selectedTask.verification} />
-      {completedToday ? <div className="success-panel" role="status"><span className="success-icon"><CheckCircle2 size={18} /></span><div><strong>Task complete · +{selectedProgress?.xp ?? selectedTask.reward} XP</strong><p>{selectedTask.verification === 'App-verified' ? `${selectedProgress?.attempts ?? 0} quiz ${selectedProgress?.attempts === 1 ? 'attempt' : 'attempts'} recorded` : 'Your self-report was saved'} · {selectedProgress?.completedAt ? new Date(selectedProgress.completedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'today'}.</p></div></div> : <>
+      {completedToday ? <div className="success-panel" role="status"><span className="success-icon"><CheckCircle2 size={18} /></span><div><strong>Task complete · +{selectedProgress?.xp ?? selectedTask.reward} XP</strong><p>{selectedTask.verification === 'App-verified' ? `${selectedProgress?.attempts ?? 0} quiz ${selectedProgress?.attempts === 1 ? 'attempt' : 'attempts'} recorded` : 'Your self-report was saved'} · {selectedProgress?.completedAt ? new Date(selectedProgress.completedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'today'}.</p></div></div> : selectedProgress?.status === 'in_progress' ? <>
         <section className="timer-panel" aria-live="polite">
           <strong>{remainingSeconds > 0 ? `${clockLabel(remainingSeconds)} remaining` : `${clockLabel(elapsedSeconds)} active`}</strong>
           <p>{remainingSeconds > 0 ? 'Keep this task open and visible. Closing it pauses the timer; you can continue later.' : 'Minimum active time complete. You can finish this task now.'}</p>
@@ -156,8 +164,16 @@ export function TodayPage() {
           <Button variant="blue" onClick={submitQuiz} disabled={selectedAnswer === null}>Check answer</Button>
         </div>}
         {feedback && <p className={feedback.startsWith('Correct') || feedback.startsWith('Saved') ? 'auth-success' : 'run-notice'} role="status">{feedback}</p>}
+        <div className="task-dialog-actions"><Button onClick={closeTask}>Pause and close</Button><Button className="cancel-task-button" onClick={cancelCurrentTask}>Cancel task</Button></div>
+      </> : <>
+        <section className="timer-panel">
+          <strong>{clockLabel(minimumSeconds)} minimum timer</strong>
+          <p>The timer has not started. Start it when you’re ready; completion stays hidden until the timer finishes.</p>
+          <Button variant="blue" onClick={beginTask}>Start task timer</Button>
+        </section>
+        <div className="task-dialog-actions"><Button onClick={closeTask}>Not now</Button></div>
       </>}
-      <div className="task-dialog-actions"><Button onClick={closeTask}>{completedToday ? 'Done' : 'Close and continue later'}</Button></div>
+      {completedToday && <div className="task-dialog-actions"><Button onClick={closeTask}>Done</Button></div>}
     </Dialog>}
   </>
 }
