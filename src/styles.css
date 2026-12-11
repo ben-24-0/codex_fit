@@ -217,6 +217,23 @@ select { padding-right: 26px; }
 .task-card-bottom .button { min-height: 37px; padding: 0 10px; box-shadow: 2px 2px 0 var(--ink); }
 .task-card-complete { background: #fbfff3; }
 .task-gate-note { display: block; margin-top: 8px; color: #615e56; }
+.today-task-section { max-width: 1100px; padding: clamp(17px, 3vw, 26px); margin-bottom: 18px; }
+.today-task-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.today-task-heading .eyebrow { margin-bottom: 6px; }
+.today-task-heading h2 { margin: 0; }
+.today-task-heading p:last-child { margin: 5px 0 0; color: #625f56; font-size: .8rem; }
+.today-task-disclosure { margin: 13px 0 18px; padding: 10px 12px; border: 1px solid #b9c9df; border-radius: 5px; background: #f0f5fc; color: #344155; font-size: .78rem; line-height: 1.5; }
+.today-task-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.today-task-group { min-width: 0; }
+.today-task-group-heading { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 10px; }
+.today-task-group-heading svg { flex: 0 0 auto; margin-top: 2px; }
+.today-task-group-heading h3 { margin: 0; font-size: 1rem; }
+.today-task-group-heading p { margin: 3px 0 0; color: #625f56; font-size: .75rem; }
+.today-task-list { display: grid; gap: 11px; }
+.today-task-list .task-card { min-width: 0; }
+.self-report-confirm { display: grid; gap: 12px; margin-top: 14px; }
+.self-report-confirm label { display: flex; align-items: flex-start; gap: 8px; color: #36342f; font-size: .86rem; font-weight: 700; }
+.self-report-confirm input { width: 18px; height: 18px; margin: 0; accent-color: #78b42b; }
 .side-panel { padding: 18px; box-shadow: 3px 3px 0 var(--ink); }
 .weekly-panel > .muted { margin: 9px 0 18px; }
 .side-panel-heading { align-items: flex-start; }
@@ -439,6 +456,7 @@ select { padding-right: 26px; }
 .fact-icon { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 4px; font-size: .55rem; font-weight: 900; }
 
 @media (max-width: 700px) {
+  .today-task-groups { grid-template-columns: minmax(0, 1fr); }
   .run-history-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .live-run-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .live-run-distance { grid-column: span 2; }

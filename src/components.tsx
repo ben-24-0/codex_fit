@@ -108,7 +108,7 @@ export function AttributePanels() {
 }
 
 export function VerificationBadge({ level }: { level: Task['verification'] }) {
-  const copy = level === 'Self-reported' ? 'You record this activity yourself.' : level === 'App-verified' ? 'A short quiz is checked in this demo.' : level === 'Sensor-verified' ? 'GPS distance and movement evidence are checked by the server.' : 'Rep counting is simulated; no camera is used.'
+  const copy = level === 'Self-reported' ? 'You confirm completion yourself. This is saved on this device.' : level === 'App-verified' ? 'The quiz answer is checked in this browser demo and saved on this device.' : level === 'Sensor-verified' ? 'GPS distance and movement evidence are checked by the server.' : 'Rep counting is simulated; no camera is used.'
   const tone = level === 'Self-reported' ? 'yellow' : level === 'App-verified' || level === 'Sensor-verified' ? 'blue' : 'coral'
   return <div className="verification-box"><Badge tone={tone}>{level}</Badge><p>{copy}</p></div>
 }
